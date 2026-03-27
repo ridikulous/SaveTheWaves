@@ -1,0 +1,277 @@
+
+/* Form Styles */
+.form-container {
+  background-color: var(--white);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 35px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e1e1e1;
+  border-radius: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-size: 1rem;
+  font-family: 'Lato', sans-serif;
+  background-color: var(--white);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(10, 45, 109, 0.1);
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.form-check input {
+  width: auto;
+  margin-right: 10px;
+}
+
+.form-check label {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.form-help-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.form-error {
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+/* Custom styling for form controls */
+.input-icon {
+  position: relative;
+}
+
+.input-icon input {
+  padding-left: 45px;
+}
+
+.input-icon .icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.form-group.success input,
+.form-group.success textarea,
+.form-group.success select {
+  border-color: var(--success);
+}
+
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select {
+  border-color: var(--error);
+}
+
+.form-group.success .icon {
+  color: var(--success);
+}
+
+.form-group.error .icon {
+  color: var(--error);
+}
+
+/* Password strength meter */
+.password-strength {
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background-color: #e1e1e1;
+  overflow: hidden;
+}
+
+.password-strength-meter {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.strength-weak {
+  background-color: var(--error);
+  width: 25%;
+}
+
+.strength-fair {
+  background-color: var(--warning);
+  width: 50%;
+}
+
+.strength-good {
+  background-color: var(--info);
+  width: 75%;
+}
+
+.strength-strong {
+  background-color: var(--success);
+  width: 100%;
+}
+
+/* Custom file input */
+.custom-file {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.custom-file-input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px);
+  margin: 0;
+  opacity: 0;
+}
+
+.custom-file-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-light);
+  background-color: var(--white);
+  border: 1px solid #e1e1e1;
+  border-radius: var(--border-radius);
+  box-shadow: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-file-label::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: block;
+  padding: 0.75rem 1rem;
+  line-height: 1.5;
+  color: var(--white);
+  content: "Browse";
+  background-color: var(--secondary-color);
+  border-left: 1px solid #e1e1e1;
+}
+
+/* Form validation states */
+.was-validated .form-group.is-invalid input,
+.was-validated .form-group.is-invalid textarea,
+.was-validated .form-group.is-invalid select {
+  border-color: var(--error);
+}
+
+.was-validated .form-group.is-valid input,
+.was-validated .form-group.is-valid textarea,
+.was-validated .form-group.is-valid select {
+  border-color: var(--success);
+}
+
+.was-validated .invalid-feedback {
+  display: block;
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+/* Form layout helpers */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -10px;
+  margin-left: -10px;
+}
+
+.form-row > .form-group {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 0 10px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .form-row {
+    flex-direction: column;
+  }
+  
+  .form-row > .form-group {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .form-container {
+    padding: 20px;
+  }
+}
