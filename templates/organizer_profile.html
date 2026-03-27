@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ organizer.username }} | Save The Waves</title>
+  <link rel="icon" href="/static/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-right: 20px;
+            object-fit: cover;
+        }
+        .review-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .review {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 3px solid #007bff;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .reviewer-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .star-rating {
+            color: #ffc107;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    <div class="profile-card">
+        <div class="profile-header">
+            <img src="{{ organizer.profile_pic_url }}" alt="{{ organizer.username }}" class="profile-pic">
+            <div>
+                <h1>{{ organizer.username }}</h1>
+                <p>Email: {{ organizer.email }}</p>
+                <p>Location: {{ organizer.location }}</p>
+                <p class="bio-label">About Us:</p>
+                <p class="bio">{{ organizer.bio if organizer.bio else "No bio provided." }}</p>
+            </div>
+        </div>
+        <style>
+            .bio-label {
+                font-weight: bold;
+                margin-top: 15px;
+                margin-bottom: 5px;
+            }
+            .bio {
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 8px;
+                line-height: 1.5;
+                margin-top: 5px;
+            }
+        </style>
+        <style>
+            .bio {
+                margin-top: 15px;
+                padding: 15px;
+                background: #f8f9fa;
+                border-radius: 8px;
+                line-height: 1.5;
+            }
+        </style>
+
+        {% if user and user.email != organizer.email %}
+        <div class="review-form">
+            <h3>Write a Review</h3>
+            <form action="/submit-review/{{ organizer.email }}" method="post">
+                <div>
+                    <label>Rating:</label>
+                    <select name="rating" required>
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                </div>
+                <textarea name="comment" rows="4" required placeholder="Share your experience..."></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <h2>Reviews</h2>
+        {% for review in reviews %}
+        <div class="review">
+            <div class="review-header">
+                <img src="{{ review[4] }}" alt="Reviewer" class="reviewer-pic">
+                <div>
+                    <strong>{{ review[3] }}</strong>
+                    <div class="star-rating">
+                        {% for _ in range(review[0]) %}★{% endfor %}
+                        {% for _ in range(5 - review[0]) %}☆{% endfor %}
+                    </div>
+                </div>
+            </div>
+            <p>{{ review[1] }}</p>
+            <small>{{ review[2].strftime('%B %d, %Y') }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

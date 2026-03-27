@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate | Save The Waves</title>
+  <link rel="icon" href="/static/logo.png">
+    <link rel="stylesheet" href="/static/styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6212920699414246"
+     crossorigin="anonymous"></script>
+    <style>
+        .donation-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+        
+        .donation-link {
+            margin: 40px 0;
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .donate-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .donate-btn:hover {
+            background-color: #0a2360;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .wave-icon {
+            font-size: 60px;
+            margin: 20px 0;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    <div class="donation-container">
+        <h1>Support Our Mission</h1>
+        <p class="wave-icon">🌊</p>
+        
+        <div class="donation-link">
+            <h2>Ready to Make a Difference?</h2>
+            <p>Your contribution will help us protect our oceans and marine life.</p>
+            <p>Click the button below to visit our GoFundMe campaign page.</p>
+            <a href="#" class="donate-btn" target="_blank">No donations yet - we are a not a non-profit!</a>
+        </div>
+        
+        <p>Thank you for your interest in supporting Save The Waves. Your contributions will make a difference in our efforts to:</p>
+        <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
+            <li>Organize more beach cleanup events</li>
+            <li>Provide educational resources about ocean conservation</li>
+            <li>Support marine wildlife protection initiatives</li>
+            <li>Expand our community outreach programs</li>
+        </ul>
+    </div>
+    
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

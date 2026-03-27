@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Event Tickets | Save The Waves</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="icon" href="/static/logo.png">
+    <style>
+        :root {
+            --primary-color: #2a3d45;
+            --secondary-color: #0a2d6d;
+            --accent-color: #e6e899;
+            --light-bg: #f0f0f0;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --success: #28a745;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+        .wallet-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .wallet-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .wallet-header h1 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .wallet-header p {
+            color: var(--text-light);
+        }
+        
+        .event-tickets {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .event-ticket {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            border-left: 5px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .event-ticket:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-ticket h2 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .event-ticket p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .event-ticket p strong {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-code img {
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .qr-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+        
+        .empty-wallet {
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .empty-wallet p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+        
+        .event-expired {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: var(--border-radius);
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    
+    <div class="wallet-container">
+        <div class="wallet-header">
+            <h1>My Event Tickets</h1>
+            <p>Scan these QR codes at the event location to check in</p>
+        </div>
+        
+        <div class="event-tickets">
+            {% if events %}
+                {% for event in events %}
+                    <div class="event-ticket" id="event-{{ event.id }}">
+                        <h2>{{ event.title }}</h2>
+                        <p><strong>Date:</strong> {{ event.date }}</p>
+                        <p><strong>Location:</strong> {{ event.location }}</p>
+                        
+                        <div class="qr-code">
+                            <div id="qrcode-{{ event.id }}"></div>
+                            <div class="qr-caption">Show this QR code to check in at the event</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-wallet">
+                    <p>You haven't joined any events yet.</p>
+                    <a href="/events" class="btn-primary">Browse Events</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script src="/static/obar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% if events %}
+                {% for event in events %}
+                    // Generate QR code with secure check-in URL
+                    const url = window.location.origin + '/checkin-verify?event_id={{ event.id }}&user={{ user.email }}&fetch_token=true';
+                    console.log(url);
+                    
+                    // Create QR code with fallback to other methods if canvas fails
+                    try {
+                        new QRCode(document.getElementById('qrcode-{{ event.id }}'), {
+                            text: url,
+                            width: 200,
+                            height: 200,
+                            colorDark: '#0a2d6d',
+                            colorLight: '#ffffff',
+                            correctLevel: QRCode.CorrectLevel.H
+                        });
+                    } catch (err) {
+                        console.error("QR code generation error:", err);
+                        // Add fallback text in case QR fails
+                        document.getElementById('qrcode-{{ event.id }}').innerHTML = 
+                            `<p>QR failed to load. URL: ${url}</p>`;
+                    }
+                    
+                    // Check if event is expired (1 hour after scheduled time)
+                    const eventDate = new Date('{{ event.date }}');
+                    const expirationTime = new Date(eventDate.getTime() + (60 * 60 * 1000)); // 1 hour after event
+                    const now = new Date();
+                    
+                    if (now > expirationTime) {
+                        const ticketElement = document.getElementById('event-{{ event.id }}');
+                        const expiredOverlay = document.createElement('div');
+                        expiredOverlay.className = 'event-expired';
+                        expiredOverlay.innerText = 'Event Completed';
+                        ticketElement.appendChild(expiredOverlay);
+                        ticketElement.style.opacity = '0.7';
+                    }
+                {% endfor %}
+            {% endif %}
+        });
+    </script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

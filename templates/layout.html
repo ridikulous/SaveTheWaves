@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Save The Waves{% endblock %}</title>
+    <link rel="icon" href="/static/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/navbar.css">
+    <link rel="stylesheet" href="/static/buttons.css">
+    <link rel="stylesheet" href="/static/cards.css">
+    <link rel="stylesheet" href="/static/forms.css">
+    <link rel="stylesheet" href="/static/modals.css">
+    <link rel="stylesheet" href="/static/notifications.css">
+    <link rel="stylesheet" href="/static/grid.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav></nav>
+    
+    {% block content %}{% endblock %}
+    
+    <script src="/static/obar.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

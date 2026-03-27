@@ -1,0 +1,28 @@
+
+{% if notifications %}
+<div class="notification-banner">
+    {% for notification in notifications %}
+    <div class="notification-message">
+        {{ notification[1] }}
+        <span class="notification-time">{{ notification[2].strftime('%Y-%m-%d %H:%M') }}</span>
+    </div>
+    {% endfor %}
+</div>
+<style>
+    .notification-banner {
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 10px;
+    }
+    .notification-message {
+        padding: 5px 10px;
+        margin: 5px 0;
+        border-left: 3px solid #007bff;
+    }
+    .notification-time {
+        color: #6c757d;
+        font-size: 0.8em;
+        margin-left: 10px;
+    }
+</style>
+{% endif %}

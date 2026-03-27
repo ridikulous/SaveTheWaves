@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Check-in | Save The Waves</title>
+  <link rel="icon" href="/static/logo.png">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        :root {
+            --primary-color: #2a3d45;
+            --secondary-color: #0a2d6d;
+            --accent-color: #e6e899;
+            --light-bg: #f0f0f0;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --success: #28a745;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-top: 80px;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .scanner-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .scanner-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .scanner-header h1 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        #reader {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .result {
+            margin: 20px auto;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+        
+        .result.success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .result.error {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .scan-instructions {
+            text-align: center;
+            margin: 20px auto;
+            max-width: 600px;
+            color: var(--text-light);
+        }
+        
+        .event-id-display {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background: var(--accent-color);
+            border-radius: var(--border-radius);
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    <div class="scanner-container">
+        <div class="scanner-header">
+            <h1>Scan QR Code to Check In</h1>
+            {% if request.args.get('event_id') %}
+            <div class="event-id-display">
+                Active event: {{ request.args.get('event_id') }}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="scan-instructions">
+            <p>Point your camera at a participant's QR code to check them in.</p>
+        </div>
+        
+        <div id="reader"></div>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function onScanSuccess(decodedText) {
+            // Check if this is a URL or just an event ID
+            let eventId;
+            
+            if (decodedText.startsWith('http')) {
+                // If it's a URL, extract parameters and process check-in
+                const url = new URL(decodedText);
+                if (url.pathname.includes('/process-checkin')) {
+                    // This is a secure token URL, open it
+                    window.location.href = decodedText;
+                    return;
+                } else {
+                    // Legacy URL, just redirect
+                    window.location.href = decodedText;
+                    return;
+                }
+            } else {
+                eventId = decodedText;
+            }
+            
+            // Get pre-selected event ID from query parameter if available
+            const urlParams = new URLSearchParams(window.location.search);
+            const preSelectedEventId = urlParams.get('event_id');
+            
+            // Use pre-selected event ID if available, otherwise use scanned ID
+            const finalEventId = preSelectedEventId || eventId;
+            
+            fetch('/check-in', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({eventId: finalEventId})
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerHTML = data.message;
+                if (data.success) {
+                    document.getElementById('result').classList.add('success');
+                    document.getElementById('result').classList.remove('error');
+                } else {
+                    document.getElementById('result').classList.add('error');
+                    document.getElementById('result').classList.remove('success');
+                }
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('result').classList.remove('success', 'error');
+                }, 5000);
+            });
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", { fps: 10, qrbox: 250 });
+        html5QrcodeScanner.render(onScanSuccess);
+    </script>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

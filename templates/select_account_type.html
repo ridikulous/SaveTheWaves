@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Account Type | Save The Waves</title>
+  <link rel="icon" href="/static/logo.png">
+    <link rel="icon" href="https://chbx.us/logo.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6212920699414246"
+     crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .account-type {
+            padding: 20px 40px;
+            border: 2px solid #007BFF;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #007BFF;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+        .account-type:hover {
+            background: #007BFF;
+            color: white;
+        }
+        .login-link {
+            position: absolute;
+            top: 45px;
+            right: 45px;
+            background-color: #0a2d6d;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid #0a2d6d;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+        .login-link:hover {
+            color: #0a2d6d;
+            background-color: white;
+        }
+    </style>
+</head>
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(240, 240, 240, 0.7);
+        z-index: -1;
+    }
+    .background-video {
+        display: none;
+    }
+    body {
+        background: url('/static/smooth.png') center center no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .container {
+        background-color: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        max-width: 90%;
+        width: 500px;
+        z-index: 1;
+    }
+    h1 {
+        color: #0a2d6d;
+        margin-bottom: 30px;
+        font-family: 'Poppins', sans-serif;
+    }
+    .account-type {
+        display: block;
+        margin: 15px 0;
+        padding: 15px 20px;
+        background-color: #0a2d6d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 2px solid #0a2d6d;
+    }
+    .account-type:hover {
+        background-color: white;
+        color: #0a2d6d;
+    }
+    .login-link {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 8px 16px;
+        background-color: #0a2d6d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 500;
+        z-index: 10;
+        border: 2px solid #0a2d6d;
+        transition: all 0.3s ease;
+    }
+    .login-link:hover {
+        background-color: white;
+        color: #0a2d6d;
+    }
+</style>
+<body>
+    <nav></nav>
+    <!-- Background image defined in CSS -->
+    <a href="/login" class="login-link" style="margin-top: 80px;">Login</a>
+    <div class="container" style="margin-top: 80px;">
+        <h1>Choose Account Type</h1>
+        <a href="/signup?type=joiner" class="account-type">Join as Volunteer</a>
+        <a href="/signup?type=aquarium" class="account-type">Register Organization</a>
+    </div>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

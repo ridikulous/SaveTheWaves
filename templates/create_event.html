@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event | Save The Waves</title>
+  <link rel="icon" href="/static/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom, rgba(240, 240, 240, 0.9), rgba(240, 240, 240, 0.8)), 
+                              url("https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1650&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        h1 {
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(10, 45, 109, 0.1);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            border: 2px solid var(--secondary-color);
+            min-width: 200px;
+        }
+        
+        button:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        input[type="file"] {
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+        
+        .form-info {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .form-info p {
+            margin: 0;
+            color: var(--secondary-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    <div class="container">
+        <h1>Create New Event</h1>
+        
+        <div class="form-info">
+            <p>Complete the form below to create a new volunteer event. Fields marked with * are required.</p>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Title: *</label>
+                <input type="text" name="title" required placeholder="Enter a descriptive title for your event">
+            </div>
+            
+            <div class="form-group">
+                <label>Description: *</label>
+                <textarea name="description" required placeholder="Provide details about the event, what volunteers will do, and what they should bring"></textarea>
+            </div>
+            
+            <input type="hidden" name="location" value="{{ user.address }}">
+            
+            <div class="form-group">
+                <label>Date and Time: *</label>
+                <input type="datetime-local" name="date" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Maximum Participants: *</label>
+                <input type="number" name="max_participants" value="10" required min="1">
+            </div>
+            
+            <div class="form-group">
+                <label>Time Length:</label>
+                <input type="text" name="time_length" placeholder="e.g. 2 hours">
+            </div>
+            
+            <div class="form-group">
+                <label>Skill Level:</label>
+                <select name="skill_level">
+                    <option value="">-- Select Skill Level --</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="All Levels">All Levels</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Event Type: *</label>
+                <select name="event_type" required>
+                    <option value="">-- Select Event Type --</option>
+                    <option value="Beach Cleanup">Beach Cleanup</option>
+                    <option value="Pump Repair">Pump Repair</option>
+                    <option value="Field Work">Field Work</option>
+                    <option value="Tank Cleaning">Tank Cleaning</option>
+                    <option value="Feeding">Feeding</option>
+                    <option value="Cafe Work">Cafe Work</option>
+                    <option value="Social Media Outreach">Social Media Outreach</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Event Image:</label>
+                <input type="file" name="description_image" accept="image/*">
+            </div>
+            
+            <button type="submit">Create Event</button>
+        </form>
+    </div>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marine Conservation Centers Map | Save The Waves</title>
+    <link rel="icon" href="/static/logo.png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6212920699414246"
+     crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .map-header h1 {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .map-header p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #map {
+            height: 600px;
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .center-info-popup {
+            max-width: 300px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .center-info-popup h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .center-info-popup p {
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        .center-info-popup .location {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .center-info-popup .stats {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .center-info-popup .stats strong {
+            color: var(--secondary-color);
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .popup-btn {
+            flex: 1;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #0a2360;
+        }
+
+        .donate-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        .donate-btn:hover {
+            background: #28a745;
+        }
+
+        
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--secondary-color), #4976b8);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            #map {
+                height: 400px;
+            }
+            
+            .map-header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+      .leaflet-marker-icon.profile-icon {
+          border-radius: 50%;
+          border: 3px solid white;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+          object-fit: cover;
+      }
+      .profile-icon-wrapper {
+          background: none;
+      }
+
+      .profile-marker {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: white; /* background for transparent images */
+          border: 3px solid white;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+
+      .profile-marker img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+      }
+
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+
+    <div class="map-container">
+        <div class="map-header">
+            <h1>Marine Conservation Centers</h1>
+            <p>Explore our network of partner marine conservation centers and aquariums across the region</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCenters">{{ centers|length }}</div>
+                <div class="stat-label">Conservation Centers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalEvents">{{ total_events }}</div>
+                <div class="stat-label">Active Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalVolunteers">{{ total_volunteers }}</div>
+                <div class="stat-label">Active Volunteers</div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        
+    </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/obar.js"></script>
+  <script>
+      const map = L.map('map').setView([41.2033, -77.1945], 7);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      const centers = [
+          {% for center in centers %}
+          {
+              name: "{{ center.username }}",
+              location: "{{ center.location }}",
+              lat: {{ center.lat }},
+              lng: {{ center.lng }},
+              email: "{{ center.email }}",
+              bio: "{{ center.bio }}",
+              eventCount: {{ center.event_count }},
+              volunteerCount: {{ center.volunteer_count }},
+              profilePic: "{{ center.profile_pic_url }}",
+              isNew: {{ 'true' if center.is_new else 'false' }},
+              joinDate: "{{ center.join_date }}"
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+      ];
+
+      centers.forEach(center => {
+          const popupContent = `
+              <div class="center-info-popup">
+                  <h3>${center.name}</h3>
+                  <p class="location">📍 ${center.location}</p>
+                  ${center.bio ? `<p>${center.bio.substring(0, 150)}${center.bio.length > 150 ? '...' : ''}</p>` : ''}
+                  <div class="stats">
+                      <p><strong>Active Events:</strong> ${center.eventCount}</p>
+                      <p><strong>Volunteers Helped:</strong> ${center.volunteerCount}</p>
+                      <p><strong>Joined:</strong> ${new Date(center.joinDate).toLocaleDateString()}</p>
+                  </div>
+                  <div class="popup-actions">
+                      <a href="/organizer/${center.email}" class="popup-btn view-btn">View Profile</a>
+                      <a href="/donate" class="popup-btn donate-btn">Donate</a>
+                  </div>
+              </div>
+          `;
+
+          const profilePicUrl = center.profilePic && center.profilePic.trim() !== "" 
+              ? center.profilePic 
+              : '/static/default-profile.png'; // fallback image
+
+          const profileIcon = L.divIcon({
+              className: 'profile-icon-wrapper',
+              iconSize: [46, 46],
+              iconAnchor: [23, 23],
+              html: `
+                  <div class="profile-marker">
+                      <img src="${profilePicUrl}" alt="${center.name}'s profile">
+                  </div>
+              `
+          });
+
+          L.marker([center.lat, center.lng], { icon: profileIcon })
+              .addTo(map)
+              .bindPopup(popupContent, {
+                  maxWidth: 300,
+                  className: 'custom-popup'
+              });
+      });
+
+      if (centers.length > 0) {
+          const bounds = centers.map(c => L.latLng(c.lat, c.lng));
+          map.fitBounds(L.latLngBounds(bounds).pad(0.1));
+      }
+  </script>
+
+    {% include 'chatbot.html' %}
+</body>
+</html>

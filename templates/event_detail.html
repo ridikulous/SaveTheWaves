@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ event.title }} | Save The Waves</title>
+    <meta name="description" content="{{ event.description | truncate(160) }}">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="{{ event.title }} - Save The Waves Event">
+    <meta property="og:description" content="{{ event.description | truncate(200) }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/event/{{ event.id }}">
+    <link rel="canonical" href="https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/event/{{ event.id }}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "{{ event.title | e }}",
+      "description": "{{ event.description | e }}",
+      "startDate": "{{ event.date }}",
+      "location": {
+        "@type": "Place",
+        "name": "{{ event.location | e }}",
+        "address": "{{ event.location | e }}"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Save The Waves",
+        "url": "https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev"
+      },
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "maximumAttendeeCapacity": {{ event.max_participants }},
+      "image": "https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/static/logo.png"
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/static/logo.png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/navbar.css">
+  <link rel="stylesheet" href="/static/buttons.css">
+  <link rel="stylesheet" href="/static/cards.css">
+  <link rel="stylesheet" href="/static/forms.css">
+  <link rel="stylesheet" href="/static/modals.css">
+  <link rel="stylesheet" href="/static/notifications.css">
+  <link rel="stylesheet" href="/static/grid.css">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom, rgba(240, 240, 240, 0.9), rgba(240, 240, 240, 0.8)), 
+                              url("https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1650&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        #event-detail-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 20px auto;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .event-card {
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-top: 5px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .event-card h1 {
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .event-card h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .organizer-info {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(248, 249, 250, 0.7);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .organizer-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .organizer-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .organizer-info h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .organizer-info p {
+            margin: 5px 0;
+            color: var(--text-light);
+        }
+
+        .event-card p {
+            color: var(--text-light);
+            margin: 15px 0;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .event-card p strong {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .spots-left {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            padding: 10px 20px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .join-btn { 
+            background: var(--success); 
+            color: white; 
+            padding: 12px 24px; 
+            text-decoration: none; 
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid var(--success);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+            margin-top: 20px;
+            min-width: 150px;
+        }
+        
+        .join-btn:hover {
+            background: transparent;
+            color: var(--success);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .join-btn[style*="background-color: #dc3545"] {
+            background: var(--error) !important;
+            border-color: var(--error) !important;
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+        }
+
+        .join-btn[style*="background-color: #dc3545"]:hover {
+            background: transparent !important;
+            color: var(--error) !important;
+            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Notification section styling */
+        .notifications {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            position: relative;
+        }
+        
+        .notifications h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .notifications h3::before {
+            content: "🔔";
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .notification {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .notification:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: #f0f7ff;
+        }
+        
+        .notification:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .notification:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .notification:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        .notification:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+        
+        .notification:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary-color), var(--accent-color));
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .notification p {
+            margin: 0;
+            line-height: 1.5;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+        
+        .notification-time {
+            color: #6c757d;
+            display: block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-style: italic;
+            text-align: right;
+            padding-right: 10px;
+        }
+        
+        /* Notification bell button styling */
+        .notification-bell {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .notification-bell:hover {
+            transform: scale(1.1);
+            background: #f0f7ff;
+            border-color: var(--secondary-color);
+        }
+        
+        .bell-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .bell-btn:active {
+            transform: scale(0.9);
+        }
+        
+        /* Notification dropdown styling */
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            right: 10px;
+            top: 60px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            width: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            z-index: 1001;
+            animation: fadeInDown 0.3s ease forwards;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification-dropdown h3 {
+            margin: 0;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1rem;
+            color: #333;
+            background: #f8f9fa;
+            border-radius: 12px 12px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        
+        .notification-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s ease;
+        }
+        
+        .notification-item:hover {
+            background: #f0f7ff;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .notification-message {
+            margin: 0;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .notification-time {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+            text-align: right;
+        }
+        
+        /* Custom scrollbar for notification dropdown */
+        .notification-dropdown::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .notification-dropdown::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .notification-dropdown::-webkit-scrollbar-thumb {
+            background: #c1d3e2;
+            border-radius: 10px;
+        }
+        
+        .notification-dropdown::-webkit-scrollbar-thumb:hover {
+            background: #a1b4c7;
+        }
+        
+        /* Empty state */
+        .no-notifications {
+            padding: 30px 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .event-card {
+                padding: 20px;
+            }
+            
+            .event-card h1 {
+                font-size: 2rem;
+            }
+            
+            .organizer-pic {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .notification-dropdown {
+                position: fixed;
+                top: 70px;
+                right: 20px;
+                width: calc(100% - 40px);
+            }
+            
+            .back-btn {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    <div id="event-detail-wrapper">
+        <div class="container">
+            <a href="/events" class="back-btn">← Back to Events</a>
+            <div class="event-card">
+                <h1>{{ event.title }}</h1>
+
+                <div class="organizer-info">
+                    <img src="{{ event.creator_pic_url }}" alt="Organizer" class="organizer-pic" onerror="this.src='/static/logo.png'">
+                    <div>
+                        <h3>
+                            <a href="/organizer/{{ event.creator_email }}" style="color: inherit; text-decoration: none;">
+                                {{ event.creator_username }}
+                            </a>
+                        </h3>
+                        <p><strong>Organization:</strong> {{ event.creator_username }}</p>
+                        <p><strong>Contact:</strong> {{ event.creator_email }}</p>
+                    </div>
+                </div>
+
+                <p><strong>Description:</strong><br>{{ event.description }}</p>
+
+                {% if event.description_image %}
+                    <img src="{{ event.description_image }}" alt="Event Image" style="max-width: 100%; border-radius: 8px; margin: 15px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                {% endif %}
+
+                <p><strong>Date & Time:</strong><br>{{ event.date }}</p>
+                <p><strong>Location:</strong><br>{{ event.location }}</p>
+
+                <p><strong>Available Spots:</strong> <span class="spots-left">{{ spots_left }} out of {{ event.max_participants }}</span></p>
+
+                {% if user %}
+                    {% if has_joined_event(event.id, user.email) %}
+                        <a href="/leave-event/{{ event.id }}" class="join-btn" style="background-color: #dc3545;">Leave Event</a>
+                    {% else %}
+                        <a href="/join-event/{{ event.id }}" class="join-btn">Join Event</a>
+                    {% endif %}
+                {% else %}
+                    <a href="/login" class="join-btn">Login to Join</a>
+                {% endif %}
+
+                {% if notifications %}
+                <div class="notifications">
+                    <h3>Announcements from Organizer</h3>
+                    {% for notification in notifications %}
+                    <div class="notification">
+                        <p>{{ notification[0] }}</p>
+                        <small class="notification-time">{{ notification[1].strftime('%B %d, %Y at %I:%M %p') }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-bell">
+        <button class="bell-btn" onclick="toggleNotifications()">
+            🔔
+        </button>
+        <div class="notification-dropdown" id="notificationDropdown">
+            <h3>Recent Announcements</h3>
+            {% if notifications %}
+                {% for notification in notifications %}
+                <div class="notification-item">
+                    <div class="notification-message">{{ notification[0] }}</div>
+                    <div class="notification-time">{{ notification[1].strftime('%B %d, %Y at %I:%M %p') }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-notifications">No announcements at this time.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        window.onclick = function(event) {
+            if (!event.target.matches('.bell-btn')) {
+                const dropdown = document.getElementById('notificationDropdown');
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        }
+    </script>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

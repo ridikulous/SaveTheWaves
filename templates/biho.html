@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Waves | About Us</title>
+  <link rel="icon" href="/static/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6212920699414246"
+     crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #2a3d45;
+            --secondary-color: #0a2d6d;
+            --accent-color: #e6e899;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: url("/static/smooth.png") center/cover no-repeat;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 61, 69, 0.6);
+            z-index: 1;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        main {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+            margin-top: -2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        section p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .placeholder {
+            background: #e0e0e0;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .placeholder:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .caption {
+            text-align: center;
+            font-size: 1rem;
+            color: #666;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 3rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+  <nav></nav>
+  {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+  {% endif %}
+    <header>
+        <h1>About Us</h1>
+    </header>
+
+    <main>
+        <section>
+            <div class="grid">
+                <div class="placeholder"><img src="/static/we.png" style="width: 100%; height: 100%; object-fit: cover;" ></div>
+                <div>
+                    <h2>Who We Are</h2>
+                    <p>We are Save the Waves, volunteer-based site for helping aquariums and marine research centers. Our goal is to help out understaffed marine centers by giving citizens such as you the opportunity to volunteer with tasks that aquariums may not have enough staff to do.</p>
+                    <a href="/events" class="btn">Find Volunteer Opportunities</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="grid">
+                <div>
+                    <h2>How to Volunteer</h2>
+                    <p>It is our mission to make volunteering as simple and straightforward as possible. Each volunteering event has a detailed description with important information such as things you need to complete the event, things you need to know how to do, and time-related details. We provide as many details as we can in as many days in advance as we can for your convenience and ease of access.</p>
+                    {% if user %}
+            <a href="/events" class="btn">Find Volunteer Opportunities</a>
+            {% else %}
+            <a href="/signup" class="btn">Sign Up Now</a>
+            {% endif %}
+                </div>
+                <div class="placeholder"><img src="/static/volunteer.png" style="width: 100%; height: 100%; object-fit: cover;" ></div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="placeholder"><img src="/static/work.png" style="width: 100%; height: 100%; object-fit: cover;" ></div>
+            <div class="placeholder"><img src="/static/compare.webp" style="width: 100%; height: 100%; object-fit: cover;" ></div>
+        </section>
+
+        <div class="grid">
+            <p class="caption">Students researching the issue and brainstorming solutions</p>
+            <p class="caption">Local aquariums are struggling with understaffing issues</p>
+        </div>
+        
+        <section class="video-section">
+            <h2>Save the Waves™ Video</h2>
+            <div class="youtube-video-container">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/xQsafA1oun0?si=rpHtVzkV499j6vWu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="video-description">Learn more about our mission to save marine life</p>
+            <style>
+                .video-section {
+                    margin: 3rem 0;
+                    padding: 2rem;
+                    background-color: #f5f5f5;
+                    border-radius: 10px;
+                    text-align: center;
+                }
+                
+                .youtube-video-container {
+                    position: relative;
+                    width: 100%;
+                    max-width: 800px;
+                    margin: 0 auto;
+                    padding-bottom: 20px;
+                }
+                
+                .youtube-video-container iframe {
+                    width: 100%;
+                    height: 450px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                }
+                
+                .video-description {
+                    font-size: 0.9rem;
+                    color: #777;
+                    margin-top: 1rem;
+                    font-style: italic;
+                }
+                
+                @media (max-width: 768px) {
+                    .youtube-video-container iframe {
+                        height: 250px;
+                    }
+                }
+            </style>
+        </section>
+        
+        
+    <section class="credits-section">
+        <h2>Credits</h2>
+        <div class="credits-container">
+            <div class="credit-column">
+                <h3>Development Team</h3>
+                <ul class="credit-list">
+                    <li>Nikolas Rowland - Developer of the App</li>
+                    <li>Oliver Jin - Helped brainstorm the app</li>
+                    <li>Anand Shah - Filmed and brainstormed the app</li>
+                    <li>Ian Zhao - Development Coordinator</li>
+                    
+                </ul>
+            </div>
+            <div class="credit-column">
+                <h3>Presentation Team</h3>
+                <ul class="credit-list">
+                    <li>Ian Zhao - Head of operations / Outreach director</li>
+                    <li>Xiaoran Guo - Emotional support and helping all around</li>
+                    <li>Matthew Greene - Marketing</li>
+                  <li>Joshua Lewis - Marketing Coordinator</li>
+                </ul>
+            </div>
+        </div>
+        <style>
+            .credits-section {
+                background-color: var(--light-bg);
+                padding: 2rem;
+                border-radius: 10px;
+                margin-top: 3rem;
+                border-left: 4px solid var(--secondary-color);
+            }
+            
+            .credits-section h2 {
+                color: var(--secondary-color);
+                text-align: center;
+                margin-bottom: 1.5rem;
+            }
+            
+            .credits-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+            }
+            
+            .credit-column {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            
+            .credit-column h3 {
+                color: var(--secondary-color);
+                margin-top: 0;
+                font-size: 1.3rem;
+                border-bottom: 2px solid var(--accent-color);
+                padding-bottom: 0.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .credit-list {
+                list-style-type: none;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .credit-list li {
+                padding: 8px 0;
+                border-bottom: 1px dotted #eee;
+                transition: transform 0.2s ease;
+            }
+            
+            .credit-list li:hover {
+                transform: translateX(5px);
+                color: var(--secondary-color);
+            }
+            
+            @media (max-width: 768px) {
+                .credits-container {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </section>
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Add scroll down button
+      const scrollDownBtn = document.createElement('div');
+      scrollDownBtn.className = 'scroll-down';
+      scrollDownBtn.innerHTML = `
+          <div class="scroll-down-arrow"></div>
+          <div class="scroll-down-arrow"></div>
+          <div class="scroll-down-arrow"></div>
+          <style>
+              .scroll-down {
+                  position: fixed;
+                  left: 50%;
+                  bottom: 30px;
+                  transform: translateX(-50%);
+                  width: 40px;
+                  height: 60px;
+                  cursor: pointer;
+                  z-index: 1000;
+              }
+
+              .scroll-down-arrow {
+                  position: absolute;
+                  width: 28px;
+                  height: 28px;
+                  border-right: 4px solid #777;
+                  border-bottom: 4px solid #777;
+                  transform: rotate(45deg);
+                  animation: scrollDownAnim 1.5s infinite;
+                  opacity: 0;
+              }
+
+              .scroll-down-arrow:nth-child(1) {
+                  animation-delay: 0s;
+              }
+
+              .scroll-down-arrow:nth-child(2) {
+                  top: 15px;
+                  animation-delay: 0.15s;
+              }
+
+              .scroll-down-arrow:nth-child(3) {
+                  top: 30px;
+                  animation-delay: 0.3s;
+              }
+
+              @keyframes scrollDownAnim {
+                  0% {
+                      opacity: 0;
+                      transform: rotate(45deg) translate(-20px, -20px);
+                  }
+                  50% {
+                      opacity: 1;
+                  }
+                  100% {
+                      opacity: 0;
+                      transform: rotate(45deg) translate(20px, 20px);
+                  }
+              }
+
+              .scroll-down:hover .scroll-down-arrow {
+                  border-color: #555;
+                  animation-play-state: paused;
+              }
+          </style>
+      `;
+
+      document.body.appendChild(scrollDownBtn);
+      
+      // Function to check if user has scrolled to bottom
+      function isAtBottom() {
+        return window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 20;
+      }
+
+      let scrollTimeout;
+      let lastScrollPos = window.pageYOffset;
+
+      // Update arrow visibility
+      function updateArrowVisibility() {
+        const currentScrollPos = window.pageYOffset;
+
+        if (isAtBottom()) {
+          scrollDownBtn.style.opacity = '0';
+          scrollDownBtn.style.pointerEvents = 'none';
+        } else if (currentScrollPos > lastScrollPos) {
+          // Scrolling down
+          scrollDownBtn.style.opacity = '0';
+          scrollDownBtn.style.pointerEvents = 'none';
+          clearTimeout(scrollTimeout);
+        } else {
+          // Clear any existing timeout when scrolling stops
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            if (!isAtBottom()) {
+              scrollDownBtn.style.opacity = '1';
+              scrollDownBtn.style.pointerEvents = 'auto';
+            }
+          }, 30000); // 30 seconds
+        }
+
+        lastScrollPos = currentScrollPos;
+      }
+
+      // Add scroll event listener
+      window.addEventListener('scroll', updateArrowVisibility);
+
+      // Initial check and timeout
+      updateArrowVisibility();
+      scrollTimeout = setTimeout(() => {
+        if (!isAtBottom()) {
+          scrollDownBtn.style.opacity = '1';
+          scrollDownBtn.style.pointerEvents = 'auto';
+        }
+      }, 30000);
+
+      scrollDownBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        });
+      });
+
+      // Add transition to the scroll-down button
+      scrollDownBtn.style.transition = 'opacity 0.3s ease';
+    });
+    </script>
+
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+
+    <footer>
+        <p>&copy; 2025 Save the Waves™. All rights reserved.</p>
+    </footer>
+</body>
+</html>

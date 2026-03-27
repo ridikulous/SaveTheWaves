@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calendar | Save The Waves</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="/static/logo.png">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            flex: 1;
+        }
+
+        .add-event-btn {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: auto;
+            transition: var(--transition);
+        }
+
+        .add-event-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .event-modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .event-form-group {
+            margin-bottom: 15px;
+        }
+
+        .event-form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .event-form-group input,
+        .event-form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+
+        .event-form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .event-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .save-event {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .delete-event {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .event-actions button:hover {
+            opacity: 0.9;
+        }
+
+        .personal-event {
+            background: var(--accent-color);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .month-header h2 {
+            margin: 0;
+            color: white;
+        }
+
+        .month-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .month-nav button {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .month-nav button:hover {
+            background: white;
+            color: var(--secondary-color);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background: #f0f2f5;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .day {
+            min-height: 120px;
+            min-width: 140px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            position: relative;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .day:hover {
+            background: #f8f9fa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .day-number {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .event {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: var(--border-radius);
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .event:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .today {
+            background: #f8f9fa;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .event-details {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: var(--border-radius);
+            width: 250px;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .event-details h4 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .inactive-day {
+            background: #f9f9f9;
+            color: #ccc;
+        }
+
+        /* Animation for event addition */
+        @keyframes eventAdd {
+            from { 
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event {
+            animation: eventAdd 0.3s ease-out;
+        }
+
+        .month-nav {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 5px 10px;
+        }
+
+        .my-events-section {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .my-events-section h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .event-list-item {
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .event-list-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .event-list-item h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+        }
+
+        .event-list-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}"></div>
+    {% endif %}
+    <div class="calendar-container">
+        <div class="month-header">
+            <button class="month-nav" onclick="previousMonth()">&lt;</button>
+            <h2 id="currentMonth">February 2025</h2>
+            <button class="month-nav" onclick="nextMonth()">&gt;</button>
+            <button class="add-event-btn" onclick="openAddEventModal()">+ Add Personal Event</button>
+        </div>
+        <div class="calendar-grid">
+            <div class="day-header">Sun</div>
+            <div class="day-header">Mon</div>
+            <div class="day-header">Tue</div>
+            <div class="day-header">Wed</div>
+            <div class="day-header">Thu</div>
+            <div class="day-header">Fri</div>
+            <div class="day-header">Sat</div>
+        </div>
+        <div id="calendar" class="calendar-grid"></div>
+
+        <div class="my-events-section">
+            <h2>My Upcoming Events</h2>
+            {% if events %}
+                {% set upcoming_events = [] %}
+                {% for event in events %}
+                    {% set event_date = event.date %}
+                    {% if not event.is_personal %}
+                        {% set event_date_str = event.date|string %}
+                        {% if 'T' in event_date_str %}
+                            {% set event_date = event_date_str.replace('T', ' ') %}
+                        {% endif %}
+                    {% endif %}
+                    
+                    {% set current_time = now().strftime('%Y-%m-%d %H:%M:%S') %}
+                    {% set is_upcoming = false %}
+                    
+                    {% if event_date %}
+                        {% set event_date_str = event_date|string %}
+                        {% if event_date_str[:10] > current_time[:10] %}
+                            {% set is_upcoming = true %}
+                        {% elif event_date_str[:10] == current_time[:10] and event_date_str[11:19] > current_time[11:19] %}
+                            {% set is_upcoming = true %}
+                        {% endif %}
+                        
+                        {% if is_upcoming %}
+                            {% set upcoming_events = upcoming_events + [event] %}
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+                
+                {% if upcoming_events %}
+                    {% for event in upcoming_events %}
+                        <div class="event-list-item" {% if event.is_personal %}style="border-left-color: {{ event.color }}; background-color: {{ event.color }}; color: {% if ((event.color[1:3]|int(16) * 0.299 + event.color[3:5]|int(16) * 0.587 + event.color[5:7]|int(16) * 0.114) > 128) %}#000{% else %}#fff{% endif %};"{% endif %}>
+                            <h3>{{ event.title }}</h3>
+                            <p><strong>Date:</strong> {{ event.date }}</p>
+                            {% if event.location %}<p><strong>Location:</strong> {{ event.location }}</p>{% endif %}
+                            {% if not event.is_personal %}
+                                <p><strong>Organizer:</strong> {{ event.creator_username }}</p>
+                                <a href="/event/{{ event.id }}" style="color: var(--secondary-color); text-decoration: none;">View Details →</a>
+                            {% else %}
+                                <p><em>Personal event</em></p>
+                                <button onclick="openEditEventModal({id: '{{ event.id }}', title: '{{ event.title }}', date: '{{ event.date }}', location: '{{ event.location }}', description: `{{ event.description }}`, color: '{{ event.color }}', isPersonal: true}); event.stopPropagation();" style="background-color: rgba(255,255,255,0.3); border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-top: 5px;">Edit</button>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>You don't have any upcoming events.</p>
+                    <div>
+                        <button class="add-event-btn" onclick="openAddEventModal()">Add Personal Event</button>
+                        <a href="/events" style="color: var(--secondary-color); text-decoration: none; margin-left: 10px;">Browse Available Events →</a>
+                    </div>
+                {% endif %}
+            {% else %}
+                <p>You haven't added any events yet.</p>
+                <div>
+                    <button class="add-event-btn" onclick="openAddEventModal()">Add Personal Event</button>
+                    <a href="/events" style="color: var(--secondary-color); text-decoration: none; margin-left: 10px;">Browse Available Events →</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <footer></footer>
+
+    <!-- Personal Event Modal -->
+    <div id="eventModal" class="event-modal">
+        <div class="event-modal-content">
+            <span class="close-modal" onclick="closeEventModal()">&times;</span>
+            <h2 id="modalTitle">Add Personal Event</h2>
+            <form id="eventForm">
+                <input type="hidden" id="eventId">
+                <div class="event-form-group">
+                    <label for="eventTitle">Title *</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="event-form-group">
+                    <label for="eventDate">Date and Time *</label>
+                    <input type="datetime-local" id="eventDate" required>
+                </div>
+                <div class="event-form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation">
+                </div>
+                <div class="event-form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="event-form-group">
+                    <label for="eventColor">Color</label>
+                    <input type="color" id="eventColor" value="#4CAF50">
+                </div>
+                <div class="event-actions">
+                    <button type="button" id="deleteEventBtn" class="delete-event" style="display: none;" onclick="deletePersonalEvent()">Delete</button>
+                    <button type="button" class="save-event" onclick="savePersonalEvent()">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/obar.js"></script>
+    <script>
+        // Function to determine if a color is light or dark
+        function getColorBrightness(color) {
+            // Convert hex to RGB
+            let hex = color.replace('#', '');
+            let r = parseInt(hex.substr(0, 2), 16);
+            let g = parseInt(hex.substr(2, 2), 16);
+            let b = parseInt(hex.substr(4, 2), 16);
+
+            // Calculate brightness (perceived luminance)
+            return (r * 0.299 + g * 0.587 + b * 0.114);
+        }
+
+        let currentDate = new Date();
+        let userEvents = [];
+        let currentEditingEventId = null;
+
+        {% if events %}
+            userEvents = [
+                {% for event in events %}
+                    {
+                        id: "{{ event.id }}",
+                        title: "{{ event.title }}",
+                        date: "{{ event.date }}",
+                        location: "{{ event.location }}",
+                        description: `{{ event.description }}`,
+                        creator: "{{ event.creator_username if not event.is_personal else 'You' }}",
+                        isPersonal: {% if event.is_personal %}true{% else %}false{% endif %},
+                        color: "{{ event.color if event.is_personal else '#4CAF50' }}"
+                    }{% if not loop.last %},{% endif %}
+                {% endfor %}
+            ];
+        {% endif %}
+
+        function openAddEventModal() {
+            // Reset form
+            document.getElementById('eventForm').reset();
+            document.getElementById('modalTitle').textContent = 'Add Personal Event';
+            document.getElementById('deleteEventBtn').style.display = 'none';
+            document.getElementById('eventId').value = '';
+            currentEditingEventId = null;
+
+            // Set default date to tomorrow at noon
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(12, 0, 0, 0);
+            document.getElementById('eventDate').value = tomorrow.toISOString().slice(0, 16);
+
+            // Show modal
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function openEditEventModal(event) {
+            if (!event.isPersonal) return;
+
+            document.getElementById('modalTitle').textContent = 'Edit Personal Event';
+            document.getElementById('eventId').value = event.id;
+            document.getElementById('eventTitle').value = event.title;
+            document.getElementById('eventDate').value = new Date(event.date).toISOString().slice(0, 16);
+            document.getElementById('eventLocation').value = event.location || '';
+            document.getElementById('eventDescription').value = event.description || '';
+            document.getElementById('eventColor').value = event.color || '#4CAF50';
+            document.getElementById('deleteEventBtn').style.display = 'block';
+
+            currentEditingEventId = event.id;
+
+            // Show modal
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function closeEventModal() {
+            document.getElementById('eventModal').style.display = 'none';
+        }
+
+        function savePersonalEvent() {
+            const eventId = document.getElementById('eventId').value;
+            const title = document.getElementById('eventTitle').value;
+            const date = document.getElementById('eventDate').value;
+            const location = document.getElementById('eventLocation').value;
+            const description = document.getElementById('eventDescription').value;
+            const color = document.getElementById('eventColor').value;
+
+            if (!title || !date) {
+                alert('Title and date are required');
+                return;
+            }
+
+            // Prepare form data
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('date', date);
+            formData.append('location', location);
+            formData.append('description', description);
+            formData.append('color', color);
+
+            // Send request to server
+            const url = eventId ? `/update-personal-event/${eventId}` : '/add-personal-event';
+
+            fetch(url, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Close modal
+                    closeEventModal();
+
+                    // Add new event to the array
+                    if (!eventId) {
+                        userEvents.push(data.event);
+                    } else {
+                        // Update the event in the array
+                        const index = userEvents.findIndex(e => e.id === eventId && e.isPersonal);
+                        if (index !== -1) {
+                            userEvents[index] = data.event;
+                        }
+                    }
+
+                    // Refresh calendar and reload page
+                    renderCalendar();
+                    window.location.reload();
+                } else {
+                    alert(data.message || 'Failed to save event');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while saving the event');
+            });
+        }
+
+        function deletePersonalEvent() {
+            if (!currentEditingEventId) return;
+
+            if (!confirm('Are you sure you want to delete this event?')) {
+                return;
+            }
+
+            fetch(`/delete-personal-event/${currentEditingEventId}`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Close modal
+                    closeEventModal();
+
+                    // Remove event from array
+                    userEvents = userEvents.filter(e => !(e.id === currentEditingEventId && e.isPersonal));
+
+                    // Refresh calendar and reload page
+                    renderCalendar();
+                    window.location.reload();
+                } else {
+                    alert(data.message || 'Failed to delete event');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while deleting the event');
+            });
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            document.getElementById('currentMonth').textContent = 
+                new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startingDay = firstDay.getDay();
+            const totalDays = lastDay.getDate();
+
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+
+            // Create empty cells for days before the first day of the month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'day inactive-day';
+                calendar.appendChild(emptyDiv);
+            }
+
+            const today = new Date();
+
+            // Create cells for each day of the month
+            for (let day = 1; day <= totalDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
+
+                // Add today class if it's today
+                if (year === today.getFullYear() && 
+                    month === today.getMonth() && 
+                    day === today.getDate()) {
+                    dayDiv.classList.add('today');
+                }
+
+                // Add day number
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayDiv.appendChild(dayNumber);
+
+                // Check if there are events on this day
+                const currentDate = new Date(year, month, day);
+
+                // Add events for this day
+                userEvents.forEach(event => {
+                    const eventDate = new Date(event.date);
+                    if (eventDate.getFullYear() === currentDate.getFullYear() &&
+                        eventDate.getMonth() === currentDate.getMonth() &&
+                        eventDate.getDate() === currentDate.getDate()) {
+
+                        const eventDiv = document.createElement('div');
+                        eventDiv.className = event.isPersonal ? 'event personal-event' : 'event';
+                        eventDiv.textContent = event.title;
+
+                        // Apply custom color for personal events
+                        if (event.isPersonal && event.color) {
+                            eventDiv.style.backgroundColor = event.color;
+                            eventDiv.style.borderLeftColor = event.color;
+                            // Set text color to white or black based on background color brightness
+                            const isLight = getColorBrightness(event.color) > 128;
+                            eventDiv.style.color = isLight ? '#000' : '#fff';
+                        }
+
+                        const eventDetails = document.createElement('div');
+                        eventDetails.className = 'event-details';
+
+                        // Different display for personal vs registered events
+                        if (event.isPersonal) {
+                            eventDetails.innerHTML = `
+                                <h4>${event.title}</h4>
+                                <p><strong>Time:</strong> ${new Date(event.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                                ${event.location ? `<p><strong>Location:</strong> ${event.location}</p>` : ''}
+                                ${event.description ? `<p>${event.description}</p>` : ''}
+                                <p><em>Personal event</em></p>
+                            `;
+                        } else {
+                            eventDetails.innerHTML = `
+                                <h4>${event.title}</h4>
+                                <p><strong>Time:</strong> ${new Date(event.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                                <p><strong>Location:</strong> ${event.location}</p>
+                                <p><strong>Organizer:</strong> ${event.creator}</p>
+                                <a href="/event/${event.id}">View Details</a>
+                            `;
+                        }
+
+                        eventDiv.appendChild(eventDetails);
+                        eventDiv.addEventListener('click', function(e) {
+                            if (event.isPersonal) {
+                                openEditEventModal(event);
+                            } else {
+                                window.location.href = `/event/${event.id}`;
+                            }
+                        });
+
+                        dayDiv.appendChild(eventDiv);
+                    }
+                });
+
+                calendar.appendChild(dayDiv);
+            }
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        renderCalendar();
+    </script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

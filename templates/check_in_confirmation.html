@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check-in Confirmation | Save The Waves</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="/static/logo.png">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .confirmation-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .confirmation-header {
+            margin-bottom: 20px;
+        }
+
+        .confirmation-header h1 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .event-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .event-details h2 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+
+        .event-details p {
+            margin: 10px 0;
+        }
+
+        .check-in-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .confirm-btn {
+            background: var(--success);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .confirm-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        .cancel-btn:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+
+    <div class="confirmation-container">
+        <div class="confirmation-header">
+            <h1>Event Check-in</h1>
+            <p>You're about to check in for this event</p>
+        </div>
+
+        <div class="event-details">
+            <h2>{{ event_title }}</h2>
+            <p><strong>Organizer:</strong> {{ organizer_name }}</p>
+            <p><strong>Date:</strong> {{ event_date }}</p>
+            <p><strong>Location:</strong> {{ event_location }}</p>
+            {% if participant_name %}
+            <p><strong>Participant:</strong> {{ participant_name }}</p>
+            {% endif %}
+        </div>
+
+        <p>The event organizer will scan this QR code to confirm your attendance.</p>
+        
+        <div class="secure-qr-code">
+            <div id="qrcode"></div>
+            <p class="qr-note">This is a secure, one-time use QR code</p>
+            <p class="token-info">Token: {{ token }}</p>
+        </div>
+
+        <div class="check-in-actions">
+            <a href="/scan?event_id={{ event_id }}" class="confirm-btn">I'm an organizer - Scan QR codes</a>
+            <a href="/wallet" class="cancel-btn">Return to my tickets</a>
+        </div>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Generate QR code with secure check-in URL
+                const url = "{{ checkin_url }}";
+                
+                new QRCode(document.getElementById('qrcode'), {
+                    text: url,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#0a2d6d',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            });
+        </script>
+    </div>
+
+    <script src="/static/obar.js"></script>
+</body>
+</html>

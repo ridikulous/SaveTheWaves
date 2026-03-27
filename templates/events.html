@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Events | Save The Waves - Marine Conservation</title>
+    <meta name="description" content="Browse and join volunteer events for marine conservation. Beach cleanups, tank cleaning, feeding programs and more opportunities near you.">
+    <meta name="keywords" content="volunteer events, beach cleanup events, marine conservation volunteer, ocean cleanup, aquarium volunteer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Volunteer Events | Save The Waves">
+    <meta property="og:description" content="Find volunteer opportunities for marine conservation in your area. Join beach cleanups, feeding programs, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/events">
+    <link rel="canonical" href="https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/events">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Volunteer Events",
+      "description": "Marine conservation volunteer events including beach cleanups, aquarium programs, and environmental initiatives",
+      "itemListElement": [
+        {% for event in events %}
+        {
+          "@type": "ListItem",
+          "position": {{ loop.index }},
+          "item": {
+            "@type": "Event",
+            "name": "{{ event.title | e }}",
+            "description": "{{ event.description | truncate(200) | e }}",
+            "startDate": "{{ event.date }}",
+            "location": {
+              "@type": "Place",
+              "name": "{{ event.location | e }}"
+            },
+            "organizer": {
+              "@type": "Organization",
+              "name": "Save The Waves"
+            },
+            "url": "https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/event/{{ event.id }}"
+          }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/static/logo.png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/navbar.css">
+  <link rel="stylesheet" href="/static/buttons.css">
+  <link rel="stylesheet" href="/static/cards.css">
+  <link rel="stylesheet" href="/static/forms.css">
+  <link rel="stylesheet" href="/static/modals.css">
+  <link rel="stylesheet" href="/static/notifications.css">
+  <link rel="stylesheet" href="/static/grid.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom, rgba(240, 240, 240, 0.9), rgba(240, 240, 240, 0.8)), 
+                              url("https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1650&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 30px 20px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .page-header h1 {
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+        
+        
+        
+        #locationStatus {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            animation: fadeSlideUp 0.6s ease;
+            border-left: 5px solid var(--secondary-color);
+            font-size: 1.1rem;
+        }
+        
+        #locationStatus:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            padding: 0 15px;
+            width:40%
+        }
+        
+        .event { 
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .event:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .event:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .event:hover:before {
+            opacity: 0.1;
+        }
+        
+        .event h2 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .event h2 a {
+            color: inherit;
+            text-decoration: none;
+            background-image: linear-gradient(currentColor, currentColor);
+            background-position: 0% 100%;
+            background-repeat: no-repeat;
+            background-size: 0% 2px;
+            transition: background-size 0.3s;
+        }
+
+        .event h2 a:hover {
+            background-size: 100% 2px;
+        }
+        
+        .event p {
+            color: var(--text-light);
+            margin: 12px 0;
+            flex-grow: 1;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event p strong {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #888;
+            position: relative;
+            z-index: 1;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .event-creator {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event-creator img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .event-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        
+        .join-btn { 
+            background: var(--success); 
+            color: white; 
+            padding: 12px 24px; 
+            text-decoration: none; 
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid var(--success);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+        
+        .join-btn:hover {
+            background: transparent;
+            color: var(--success);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .join-btn:disabled {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .join-btn:disabled:hover {
+            transform: none;
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .view-btn {
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(10, 45, 109, 0.2);
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+        
+        .view-btn:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(10, 45, 109, 0.3);
+        }
+
+        .location-change {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .location-change input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .location-change input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(10, 45, 109, 0.1);
+        }
+
+        .location-change button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .location-change button:hover {
+            background: transparent;
+            color: var(--secondary-color);
+        }
+        
+        /* Notification bell button styling */
+        .notification-bell {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .notification-bell:hover {
+            transform: scale(1.1);
+            background: #f0f7ff;
+            border-color: var(--secondary-color);
+        }
+        
+        .bell-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .bell-btn:active {
+            transform: scale(0.9);
+        }
+        
+        /* Notification dropdown styling */
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 60px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            width: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            z-index: 1001;
+            animation: fadeInDown 0.3s ease forwards;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification-dropdown h3 {
+            margin: 0;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1rem;
+            color: #333;
+            background: #f8f9fa;
+            border-radius: 12px 12px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        
+        .notification-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s ease;
+        }
+        
+        .notification-item:hover {
+            background: #f0f7ff;
+        }
+        
+        .notification-message {
+            margin: 0;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .notification-time {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+            text-align: right;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .auth-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+        
+        .auth-btn {
+            background: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 500;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .auth-btn:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        
+        .logout-btn {
+            background: var(--error);
+            border-color: var(--error);
+        }
+        
+        .logout-btn:hover {
+            background: transparent;
+            color: var(--error);
+        }
+        
+        .no-events-container {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 40px auto;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .no-events-container h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .no-events-container p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Animation for event cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .event {
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .events-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .events-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .auth-buttons, .notification-bell {
+                position: static;
+                margin: 10px;
+                display: flex;
+                justify-content: flex-end;
+            }
+            
+            .notification-dropdown {
+                position: fixed;
+                top: 70px;
+                right: 20px;
+                width: calc(100% - 40px);
+            }
+            
+            .event {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                text-align: center;
+                margin-top: 20px;
+            }
+        }
+        
+        /* Loading animation */
+        .loading-animation {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+        
+        .loading-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            margin: 0 5px;
+            animation: loadingDot 1.4s infinite ease-in-out both;
+        }
+        
+        .loading-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .loading-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes loadingDot {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+        
+        .error-message {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--error);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            border-left: 5px solid var(--error);
+            animation: fadeIn 0.5s ease;
+            text-align: center;
+        }
+        
+        .spots-available {
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        .spots-full {
+            color: var(--error);
+            font-weight: 500;
+        }
+        
+        .event.past-event {
+            opacity: 0.6;
+            filter: grayscale(40%);
+            position: relative;
+        }
+        
+        .event.past-event::after {
+            content: 'IN THE PAST';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 25px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 8px;
+            z-index: 10;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .event.past-event:hover {
+            transform: none;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .event.past-event .join-btn {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    /* Filters styling */
+        .filters-container {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            margin-bottom: 35px;
+            animation: fadeIn 0.8s ease;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .filters-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .search-box {
+            grid-column: 1 / -1;
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1rem;
+            z-index: 1;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(10, 45, 109, 0.15);
+            outline: none;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(248, 249, 250, 0.7);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #eaeaea;
+            transition: background-color 0.3s ease;
+            min-width: 380px;
+        }
+        
+        .filter-group:hover {
+            background-color: rgba(240, 247, 255, 0.5);
+        }
+        
+        .filter-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .filter-group label::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+        }
+        
+        .date-inputs {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .date-inputs input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .date-inputs input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(10, 45, 109, 0.15);
+            outline: none;
+        }
+        
+        .date-inputs span {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        select#availabilityFilter {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            background-color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 35px;
+        }
+        
+        select#availabilityFilter:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(10, 45, 109, 0.15);
+            outline: none;
+        }
+        
+        .reset-filters {
+            background: var(--light-bg);
+            color: var(--text-dark);
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            align-self: flex-end;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            width: auto;
+            max-width: 150px;
+        }
+        
+        .reset-filters:hover {
+            background: var(--white);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .event.hidden {
+            display: none;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 20px 0;
+            grid-column: 1 / -1;
+        }
+        
+        .auth-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .filters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .date-inputs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav></nav>
+    {% if user %}
+    <!-- Hidden element to indicate logged-in status for obar.js -->
+    <div class="welcome-card" style="display: none;" data-username="{{ user.username }}" data-usertype="{{ user.type }}"></div>
+    {% endif %}
+    <div class="container">
+        <div class="page-header">
+            <h1>Discover Marine Conservation Events</h1>
+            <p>Join community events to help protect our oceans and beaches. Find events near you and make a difference.</p>
+            {% if not user %}
+            <div class="guest-banner">
+                <div class="guest-info">
+                    <span class="info-icon">💡</span>
+                    <div>
+                        <strong>New to Save the Waves?</strong>
+                        <p>You can browse events without an account, but <a href="/select-account">sign up</a> to join events and track your volunteer impact!</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; flex-wrap: wrap;">
+            <div class="location-change">
+                <input type="text" id="locationInput" placeholder="Enter your location to find nearby events...">
+                <button onclick="changeLocation()">Update Location</button>
+            </div>
+            <div class="auth-actions">
+                {% if user %}
+                    <a href="/logout" class="auth-btn logout-btn">Logout</a>
+                {% else %}
+                    <a href="/login" class="auth-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="filters-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search events..." onkeyup="filterEvents()">
+            </div>
+            <div class="filter-group">
+                <label for="dateFilter">Date Range:</label>
+                <div class="date-inputs">
+                    <input type="date" id="startDate" onchange="filterEvents()">
+                    <span>to</span>
+                    <input type="date" id="endDate" onchange="filterEvents()">
+                </div>
+            </div>
+            <div class="filter-group">
+                <label for="availabilityFilter">Availability:</label>
+                <select id="availabilityFilter" onchange="filterEvents()">
+                    <option value="all">All Events</option>
+                    <option value="available">Available Spots</option>
+                    <option value="full">Full Events</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="timeFilter">Time of Day:</label>
+                <select id="timeFilter" onchange="filterEvents()">
+                    <option value="all">All Times</option>
+                    <option value="morning">Morning (5AM-12PM)</option>
+                    <option value="afternoon">Afternoon (12PM-5PM)</option>
+                    <option value="evening">Evening (5PM-9PM)</option>
+                    <option value="night">Night (9PM-5AM)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="timeLengthFilter">Time Length:</label>
+                <select id="timeLengthFilter" onchange="filterEvents()">
+                    <option value="all">All Durations</option>
+                    <option value="short">Short (Under 2 hours)</option>
+                    <option value="medium">Medium (2-4 hours)</option>
+                    <option value="long">Long (Over 4 hours)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="skillLevelFilter">Skill Level:</label>
+                <select id="skillLevelFilter" onchange="filterEvents()">
+                    <option value="all">All Skill Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="All Levels">All Levels</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="eventTypeFilter">Event Type:</label>
+                <select id="eventTypeFilter" onchange="filterEvents()">
+                    <option value="all">All Event Types</option>
+                    <option value="Beach Cleanup">Beach Cleanup</option>
+                    <option value="Pump Repair">Pump Repair</option>
+                    <option value="Field Work">Field Work</option>
+                    <option value="Tank Cleaning">Tank Cleaning</option>
+                    <option value="Feeding">Feeding</option>
+                    <option value="Cafe Work">Cafe Work</option>
+                    <option value="Social Media Outreach">Social Media Outreach</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <button class="reset-filters" onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <div id="locationStatus"></div>
+        
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <div class="events-wrapper">
+            {% if events %}
+                {% for event in events %}
+                    <div class="event" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+                        <h2><a href="/event/{{ event.id }}">{{ event.title }}</a></h2>
+                        <p>{{ event.description | truncate(200) }}</p>
+                        <p><strong>Location:</strong> {{ event.location }}</p>
+                        <p><strong>Date:</strong> {{ event.date }}</p>
+                        {% if event.time_length %}
+                        <p><strong>Duration:</strong> <span class="time-length">{{ event.time_length }}</span></p>
+                        {% endif %}
+                        {% if event.skill_level %}
+                        <p><strong>Skill Level:</strong> <span class="skill-level">{{ event.skill_level }}</span></p>
+                        {% endif %}
+                        {% if event.event_type %}
+                        <p><strong>Event Type:</strong> <span class="event-type">{{ event.event_type }}</span></p>
+                        {% endif %}
+                        <p><strong>Availability:</strong> 
+                            {% if event.spots_available > 0 %}
+                                <span class="spots-available">{{ event.spots_available }} spot{% if event.spots_available != 1 %}s{% endif %} available</span>
+                            {% else %}
+                                <span class="spots-full">Event full</span>
+                            {% endif %}
+                        </p>
+                        <div class="event-actions">
+                            {% if user %}
+                                {% if has_joined_event(event.id, user.email) %}
+                                    <button class="join-btn" disabled>Joined</button>
+                                {% else %}
+                                    <a href="/join-event/{{ event.id }}" class="join-btn">Join Event</a>
+                                {% endif %}
+                            {% else %}
+                                <a href="/https://33871df8-e34a-4008-b3cf-956124bb17d6-00-2km5px2bpv4w1.picard.replit.dev/signup?type=joiner" class="join-btn">Signup to Join</a>
+                            {% endif %}
+                            <a href="/event/{{ event.id }}" class="view-btn">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% elif request.args.get('location') %}
+                <div class="no-events-container">
+                    <h3>No Events Found</h3>
+                    <p>No events found in your area yet, but we are always expanding our reach. Check back soon or try a different location.</p>
+                    <a href="/events" class="view-btn">Browse All Events</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="notification-bell">
+        <button class="bell-btn" onclick="toggleNotifications()">
+            🔔
+        </button>
+        <div class="notification-dropdown" id="notificationDropdown">
+            <h3>Recent Announcements</h3>
+            {% if notifications %}
+                {% for notification in notifications %}
+                <div class="notification-item">
+                    <div class="notification-message">{{ notification[1] }}</div>
+                    <div class="notification-time">{{ notification[2].strftime('%B %d, %Y at %I:%M %p') }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="notification-item">
+                    <div class="notification-message">No announcements at this time.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        window.onclick = function(event) {
+            if (!event.target.matches('.bell-btn')) {
+                const dropdown = document.getElementById('notificationDropdown');
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        }
+
+        function changeLocation() {
+            const location = document.getElementById('locationInput').value;
+            if (location) {
+                window.location.href = `/events?location=${encodeURIComponent(location)}`;
+            }
+        }
+        
+        // Filter events based on search, date range, and availability
+        function filterEvents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const availability = document.getElementById('availabilityFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+            const timeLengthFilter = document.getElementById('timeLengthFilter').value;
+            const skillLevelFilter = document.getElementById('skillLevelFilter').value;
+            const eventTypeFilter = document.getElementById('eventTypeFilter').value;
+            
+            const events = document.querySelectorAll('.event');
+            let visibleCount = 0;
+            
+            events.forEach(event => {
+                const title = event.querySelector('h2').textContent.toLowerCase();
+                const description = event.querySelector('p').textContent.toLowerCase();
+                const location = event.querySelector('p:nth-of-type(2)').textContent.toLowerCase();
+                const dateText = event.querySelector('p:nth-of-type(3)').textContent.toLowerCase().replace('date:', '').trim();
+                const eventDate = new Date(dateText);
+                
+                // Get time length and skill level if they exist
+                const timeLengthEl = event.querySelector('.time-length');
+                const skillLevelEl = event.querySelector('.skill-level');
+                const timeLength = timeLengthEl ? timeLengthEl.textContent.toLowerCase() : '';
+                const skillLevel = skillLevelEl ? skillLevelEl.textContent : '';
+                
+                // Check if the event has "Join Event" button or "Joined" disabled button
+                const joinButton = event.querySelector('.join-btn');
+                const isFull = joinButton && joinButton.disabled && joinButton.textContent === 'Joined';
+                
+                // Search filter
+                const matchesSearch = title.includes(searchTerm) || 
+                                     description.includes(searchTerm) || 
+                                     location.includes(searchTerm);
+                
+                // Date filter
+                let matchesDate = true;
+                if (startDate && !isNaN(new Date(startDate))) {
+                    matchesDate = matchesDate && eventDate >= new Date(startDate);
+                }
+                if (endDate && !isNaN(new Date(endDate))) {
+                    matchesDate = matchesDate && eventDate <= new Date(endDate);
+                }
+                
+                // Availability filter
+                let matchesAvailability = true;
+                if (availability === 'available') {
+                    matchesAvailability = !isFull;
+                } else if (availability === 'full') {
+                    matchesAvailability = isFull;
+                }
+                
+                // Time of day filter
+                let matchesTimeOfDay = true;
+                if (timeFilter !== 'all') {
+                    const hours = eventDate.getHours();
+                    
+                    switch(timeFilter) {
+                        case 'morning':
+                            matchesTimeOfDay = hours >= 5 && hours < 12;
+                            break;
+                        case 'afternoon':
+                            matchesTimeOfDay = hours >= 12 && hours < 17;
+                            break;
+                        case 'evening':
+                            matchesTimeOfDay = hours >= 17 && hours < 21;
+                            break;
+                        case 'night':
+                            matchesTimeOfDay = hours >= 21 || hours < 5;
+                            break;
+                    }
+                }
+                
+                // Time length filter
+                let matchesTimeLength = true;
+                if (timeLengthFilter !== 'all' && timeLength) {
+                    // Extract hours from time length text
+                    const hourMatch = timeLength.match(/(\d+)\s*(?:hour|hr)/i);
+                    if (hourMatch) {
+                        const hours = parseInt(hourMatch[1]);
+                        
+                        switch(timeLengthFilter) {
+                            case 'short':
+                                matchesTimeLength = hours < 2;
+                                break;
+                            case 'medium':
+                                matchesTimeLength = hours >= 2 && hours <= 4;
+                                break;
+                            case 'long':
+                                matchesTimeLength = hours > 4;
+                                break;
+                        }
+                    }
+                }
+                
+                // Skill level filter
+                let matchesSkillLevel = true;
+                if (skillLevelFilter !== 'all') {
+                    matchesSkillLevel = skillLevel === skillLevelFilter || skillLevel === 'All Levels';
+                }
+                
+                // Event type filter
+                let matchesEventType = true;
+                if (eventTypeFilter !== 'all') {
+                    const eventTypeEl = event.querySelector('.event-type');
+                    const eventType = eventTypeEl ? eventTypeEl.textContent : '';
+                    matchesEventType = eventType === eventTypeFilter;
+                }
+                
+                // Show or hide event
+                const shouldShow = matchesSearch && matchesDate && matchesAvailability && 
+                               matchesTimeOfDay && matchesTimeLength && matchesSkillLevel && matchesEventType;
+                event.classList.toggle('hidden', !shouldShow);
+                
+                if (shouldShow) {
+                    visibleCount++;
+                }
+            });
+            
+            // Check if we need to show "no results" message
+            let noResults = document.querySelector('.no-results');
+            if (visibleCount === 0 && events.length > 0) {
+                if (!noResults) {
+                    noResults = document.createElement('div');
+                    noResults.className = 'no-results';
+                    noResults.innerHTML = '<h3>No events match your filters</h3><p>Try adjusting your filter criteria or <button onclick="resetFilters()">Reset Filters</button></p>';
+                    document.querySelector('.events-wrapper').appendChild(noResults);
+                }
+            } else if (noResults) {
+                noResults.remove();
+            }
+        }
+        
+        // Reset all filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('availabilityFilter').value = 'all';
+            document.getElementById('timeFilter').value = 'all';
+            document.getElementById('timeLengthFilter').value = 'all';
+            document.getElementById('skillLevelFilter').value = 'all';
+            document.getElementById('eventTypeFilter').value = 'all';
+            
+            // Show all events
+            document.querySelectorAll('.event').forEach(event => {
+                event.classList.remove('hidden');
+            });
+            
+            // Remove no results message if it exists
+            const noResults = document.querySelector('.no-results');
+            if (noResults) {
+                noResults.remove();
+            }
+        }
+        
+        // Initialize dates with defaults and mark past events
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set start date to today by default
+            const today = new Date();
+            const formattedToday = today.toISOString().split('T')[0];
+            document.getElementById('startDate').value = formattedToday;
+            
+            // Set end date to 3 months from now by default
+            const threeMonthsLater = new Date();
+            threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
+            const formattedThreeMonths = threeMonthsLater.toISOString().split('T')[0];
+            document.getElementById('endDate').value = formattedThreeMonths;
+            
+            // Mark past events
+            const now = new Date();
+            document.querySelectorAll('.event').forEach(event => {
+                const dateText = event.querySelector('p:nth-of-type(3)').textContent.replace('Date:', '').trim();
+                const eventDate = new Date(dateText);
+                if (eventDate < now) {
+                    event.classList.add('past-event');
+                }
+            });
+        });
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const locationParam = urlParams.get('location');
+        
+        if (!locationParam) {
+            document.getElementById('locationStatus').textContent = 'Finding events near you. This may take a minute...';
+            
+            // Create loading animation
+            const loadingAnimation = document.createElement('div');
+            loadingAnimation.className = 'loading-animation';
+            loadingAnimation.innerHTML = `
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            `;
+            document.getElementById('locationStatus').appendChild(loadingAnimation);
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.coords.latitude}&lon=${position.coords.longitude}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            window.location.href = `/events?location=${encodeURIComponent(data.display_name)}`;
+                        });
+                }, function(error) {
+                    document.getElementById('locationStatus').innerHTML = `
+                        <div class="error-message">
+                            Unable to get your location: ${error.message}. 
+                            Please enter your location manually.
+                        </div>
+                    `;
+                });
+            } else {
+                document.getElementById('locationStatus').innerHTML = `
+                    <div class="error-message">
+                        Geolocation is not supported by your browser.
+                        Please enter your location manually.
+                    </div>
+                `;
+            }
+        } else {
+            document.getElementById('locationStatus').innerHTML = `
+                <div style="font-weight: 500;">
+                    <span style="color: var(--secondary-color);">📍</span> Showing events near: ${locationParam}
+                </div>
+            `;
+        }
+    </script>
+    <script src="/static/obar.js"></script>
+    {% include 'chatbot.html' %}
+</body>
+</html>

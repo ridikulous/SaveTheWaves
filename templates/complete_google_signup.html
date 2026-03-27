@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Your Signup | Save The Waves</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="/static/logo.png">
+</head>
+<body>
+    <nav></nav>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="/static/logo.png" alt="Save The Waves™" class="auth-logo">
+                <h1>Complete Your Signup</h1>
+                <p>Welcome! Please complete your account setup.</p>
+            </div>
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <div class="google-user-info">
+                <img src="{{ picture }}" alt="Profile" class="google-profile-pic" style="width: 60px; height: 60px; border-radius: 50%; margin-right: 15px;">
+                <div>
+                    <strong>{{ name }}</strong><br>
+                    <span style="color: #666;">{{ email }}</span>
+                </div>
+            </div>
+
+            <form method="POST" class="auth-form">
+                <input type="hidden" name="email" value="{{ email }}">
+                <input type="hidden" name="picture" value="{{ picture }}">
+                <input type="hidden" name="name" value="{{ name }}">
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" value="{{ name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="account_type">Account Type</label>
+                    <div class="account-type-selection">
+                        <label class="account-type-option">
+                            <input type="radio" name="account_type" value="joiner" required>
+                            <div class="account-type-card">
+                                <h3>🌊 Volunteer</h3>
+                                <p>Join marine conservation events and activities</p>
+                            </div>
+                        </label>
+                        <label class="account-type-option">
+                            <input type="radio" name="account_type" value="aquarium" required>
+                            <div class="account-type-card">
+                                <h3>🏛️ Organization</h3>
+                                <p>Create and manage conservation events</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="location-group" style="display: none;">
+                    <label for="location">Organization Address</label>
+                    <input type="text" id="location" name="location" placeholder="Enter your organization's address">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Bio (Optional)</label>
+                    <textarea id="bio" name="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Complete Signup</button>
+            </form>
+
+            <div class="auth-footer">
+                <p><a href="/login">Back to Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="/static/obar.js"></script>
+    <script>
+        // Show/hide location field based on account type
+        document.querySelectorAll('input[name="account_type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const locationGroup = document.getElementById('location-group');
+                const locationInput = document.getElementById('location');
+                
+                if (this.value === 'aquarium') {
+                    locationGroup.style.display = 'block';
+                    locationInput.required = true;
+                } else {
+                    locationGroup.style.display = 'none';
+                    locationInput.required = false;
+                    locationInput.value = '';
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .google-user-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .account-type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .account-type-option {
+            cursor: pointer;
+        }
+
+        .account-type-option input[type="radio"] {
+            display: none;
+        }
+
+        .account-type-card {
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .account-type-option input[type="radio"]:checked + .account-type-card {
+            border-color: var(--secondary-color);
+            background: var(--accent-color);
+        }
+
+        .account-type-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--secondary-color);
+        }
+
+        .account-type-card p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</body>
+</html>
